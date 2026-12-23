@@ -1,0 +1,67 @@
+[
+  {
+    "name": "get_order",
+    "description": "Look up one order by its order number and return status, items and delivery date. Use list_orders to find an order number first.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_number": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]{6}$",
+          "description": "Order number like ORD-104233"
+        }
+      },
+      "required": [
+        "order_number"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_orders",
+    "description": "List a customer's most recent orders, newest first, with order numbers and totals. Use get_order for full details of one.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "customer_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer's email address"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "How many orders, default 5"
+        }
+      },
+      "required": [
+        "customer_email"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cancel_order",
+    "description": "Cancel an unshipped order. Call with dry_run=true first and show the result to the user; call again with dry_run=false only after they agree.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_number": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]{6}$",
+          "description": "Order to cancel"
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Preview only when true"
+        }
+      },
+      "required": [
+        "order_number",
+        "dry_run"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

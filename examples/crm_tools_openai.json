@@ -1,0 +1,151 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_customers",
+      "description": "Search customers by name, email or company and return up to 20 matches with their customer_id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text: name, email or company"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max results, 1-20"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "find_customer",
+      "description": "Find customers by name or email or company and return matches.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "q",
+          "region"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "getInvoices",
+      "description": "invoices",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "Customer"
+          },
+          "status": {
+            "type": "string",
+            "description": "Invoice status"
+          },
+          "lines": {
+            "type": "array",
+            "description": "Line filters"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "refund_payment",
+      "description": "Refund a payment to the customer's original card.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "payment_id": {
+            "type": "string",
+            "description": "Payment to refund"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in the payment currency"
+          }
+        },
+        "required": [
+          "payment_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "send_email",
+      "description": "Send an email to a customer. Set confirm=true only after the user approved the exact text.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "format": "email",
+            "description": "Recipient"
+          },
+          "body": {
+            "type": "string",
+            "description": "Plain text body"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be true to actually send"
+          }
+        },
+        "required": [
+          "to",
+          "body",
+          "confirm"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update ticket",
+      "description": "Update a support ticket's priority.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^T-[0-9]+$",
+            "description": "Ticket id like T-123"
+          },
+          "priority": {
+            "type": "string",
+            "enum": []
+          }
+        },
+        "required": [
+          "ticket_id",
+          "priority"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]
